@@ -572,6 +572,17 @@ body.has-pick:not(.in-calc) #sbar{translate:0 0;opacity:1;visibility:visible}
 #vid:checked:after,.msw:checked:after{translate:22px 0;background:var(--pine)}
 }
 </style>
+<style id="mobface">
+/* Mobile/tablet: foto di atas (wajah bebas), teks di bawah foto */
+@media(max-width:900px){
+ section.panel.hero{min-height:0!important;background:#12281f}
+ section.panel.hero .hr{order:-1;position:relative!important;inset:auto!important;width:100%!important;height:clamp(340px,96vw,540px)!important;flex:none}
+ .hero .hbg{object-position:30% 30%}
+ section.panel.hero .hr:after{background:linear-gradient(0deg,#12281f 0,rgba(18,40,31,.55) 18%,transparent 38%),linear-gradient(180deg,rgba(11,35,24,.7),transparent 22%)!important}
+ section.panel.hero .hl{order:0;margin-top:-2.4rem;justify-content:flex-start!important;padding:0 1.2rem .4rem!important;width:auto!important}
+ section.panel.hero .hp{order:1;padding-top:.4rem}
+}
+</style>
 </head><body>
 <header class="top"><div class="tw"><a class="logo" href="#home"><span class="lm">S</span><span data-t="brand.name"></span></a>
 <nav class="nv" id="pn" aria-label="Navigasi utama"><a href="#home" class="on">Home</a><a href="#tentang">Tentang</a><a href="#paket">Paket</a><a href="#alur">Alur</a><a href="#hitung">Hitung</a><a href="#ketentuan">FAQ</a><a href="#tools">Tools</a><a href="#galeri">Galeri</a></nav>
@@ -1319,7 +1330,7 @@ summary:after{background:var(--bg)}
 }
 
 /* ---- perbaikan responsif: foto selalu penuh, teks tidak gepeng ---- */
-section.panel.hero .hr{height:auto!important;bottom:0}
+@media(min-width:901px){section.panel.hero .hr{height:auto!important;bottom:0}}
 .hero .vc,.hero .vcol{height:100%}
 .hero .vcol{min-width:0}
 .hero .vg .fi{width:100%;flex:none}
@@ -1598,6 +1609,37 @@ details{margin:0 0 8px;border-radius:20px}
 .stf button:active{transform:scale(.96)}
 }
 </style>
+<style id="herobottom">
+/* Mobile/tablet: foto di atas (dinaikkan), bagian bawah memudar ke hijau gelap untuk tulisan */
+@media(max-width:900px){
+ html section.panel.hero{min-height:min(760px,max(620px,calc(100svh - 100px)))!important;background:#12281f}
+ html section.panel.hero .hr{position:absolute!important;inset:0 0 auto 0!important;width:auto!important;height:calc(100% - 9rem)!important;order:0!important}
+ html .hero .hbg{object-position:30% 15%}
+ html section.panel.hero .hr:after{background:linear-gradient(0deg,#12281f 0,rgba(18,40,31,.92) 14%,rgba(18,40,31,.5) 34%,transparent 60%),linear-gradient(180deg,rgba(11,35,24,.65),transparent 20%)!important}
+ html section.panel.hero .hl{margin-top:0!important;flex:1!important;justify-content:flex-end!important;padding:5.5rem 1.2rem .6rem!important}
+ html section.panel.hero .hp{padding-top:.4rem}
+}
+</style>
+<style id="pkgtiles">
+/* Mobile: paket jadi kartu foto ringkas 2 kolom (harga di kanan atas, judul di bawah) */
+@media(max-width:700px){
+ #cards.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}
+ #cards .card{display:block;position:relative;aspect-ratio:3/4;padding:0;border-radius:22px;overflow:hidden;background:var(--dk);color:#fff;min-width:0}
+ #cards .card .cimg{position:absolute;inset:0;grid-area:auto;aspect-ratio:auto;border-radius:0;z-index:0}
+ #cards .card .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ #cards .card .ctag,#cards .card .cdots,#cards .card .cb ul,#cards .card .pickl,#cards .card .cdet,#cards .card .cact{display:none!important}
+ #cards .card:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 28%,transparent 42%,rgba(8,14,10,.9))}
+ #cards .card .cb{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px 12px 12px;pointer-events:none}
+ #cards .card .cb .tag{display:inline-flex;grid-area:auto;margin:0 0 .3rem;padding:.18rem .6rem;font-size:.66rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #cards .card .cb h3{grid-area:auto;margin:0;font-size:1rem;line-height:1.2;font-weight:600;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #cards .card .csub{grid-area:auto;display:block;margin:0;font-size:.72rem;line-height:1.3;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ #cards .card .price{grid-area:auto;position:absolute;top:10px;right:10px;margin:0;z-index:2;padding:.28rem .65rem;border-radius:99px;background:rgba(40,40,40,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.72rem;font-weight:600;line-height:1.2;pointer-events:none}
+ #cards .card.pk{box-shadow:0 0 0 2px var(--lime)}
+ #cards .card.pk .cimg:after{left:10px;top:10px;right:auto;bottom:auto}
+}
+</style>
+
+
 <script id="appjs">
 (function(){try{
 const mq=matchMedia('(max-width:700px)'),vb=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
@@ -1629,4 +1671,3 @@ w.addEventListener('click',e=>{vb(6);const s=e.target.closest('.stp');if(s){cur=
 }catch(e){console.warn('appjs',e)}})();
 </script>
 </body></html>
-
